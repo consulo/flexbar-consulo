@@ -36,4 +36,6 @@ npm run plugin:pack  # flexbar.consulo.flexplugin, same archive as `flexcli plug
 npm run plugin:link  # links the plugin into a running FlexDesigner
 ```
 
-A pushed `v*` tag builds and attaches the `.flexplugin` to a GitHub release.
+Releases are made by the manual **Release** workflow (Actions - Release - Run workflow): it takes the version from
+`package.json` (which must match `manifest.json`), tags `v<version>` and attaches the `.flexplugin` to a GitHub release.
+Raise both versions before the next release.

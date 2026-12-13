@@ -1,40 +1,30 @@
 name: build
 
 on:
-    push:
-        branches: [master]
-        tags: ['v*']
-    pull_request:
-        branches: [master]
-    workflow_dispatch: {}
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
-        permissions:
-            contents: write
-        steps:
-            -   uses: actions/checkout@v4
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
 
-            -   uses: actions/setup-node@v4
-                with:
-                    node-version: 22
-                    cache: npm
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
 
-            -   run: npm ci
+      - run: npm ci
 
-            # the plugin icon is already embedded in manifest.json (npm run icon), no need to render it here
-            -   run: npm run build
+      # the plugin icon is already embedded in manifest.json (npm run icon), no need to render it here
+      - run: npm run build
 
-            -   run: npm run plugin:pack
+      - run: npm run plugin:pack
 
-            -   uses: actions/upload-artifact@v4
-                with:
-                    name: flexbar.consulo.flexplugin
-                    path: flexbar.consulo.flexplugin
-
-            -   name: Release
-                if: startsWith(github.ref, 'refs/tags/v')
-                env:
-                    GH_TOKEN: ${{ github.token }}
-                run: gh release create "$GITHUB_REF_NAME" flexbar.consulo.flexplugin --title "$GITHUB_REF_NAME" --generate-notes
+      - uses: actions/upload-artifact@v7
+        with:
+          name: flexplugin
+          path: '*.flexplugin'
