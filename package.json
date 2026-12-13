@@ -11,7 +11,7 @@
     "plugin:link": "node tools/flexdesigner-plugin.mjs link flexbar.consulo.plugin flexbar.consulo",
     "plugin:unlink": "node tools/flexdesigner-plugin.mjs unlink flexbar.consulo",
     "plugin:restart": "node tools/flexdesigner-plugin.mjs restart flexbar.consulo",
-    "plugin:pack": "flexcli plugin pack --path flexbar.consulo.plugin"
+    "plugin:pack": "node scripts/pack.mjs"
   },
   "dependencies": {
     "@eniac/flexdesigner": "^1.0.9",
@@ -22,6 +22,8 @@
     "@rollup/plugin-commonjs": "^28.0.0",
     "@rollup/plugin-json": "^6.1.0",
     "@rollup/plugin-node-resolve": "^16.0.0",
+    "ajv": "^8.20.0",
+    "archiver": "^7.0.1",
     "rollup": "^4.24.0"
   }
 }
