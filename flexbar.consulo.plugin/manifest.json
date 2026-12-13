@@ -1,0 +1,84 @@
+{
+  "name": "Consulo",
+  "uuid": "flexbar.consulo",
+  "version": "0.1.0",
+  "author": "consulo.io",
+  "entry": "backend/plugin.cjs",
+  "description": "Shows the actions of the focused Consulo IDE window, like a Mac Touch Bar",
+  "repo": "https://github.com/consulo/consulo",
+  "sdk": {
+    "version": "1.0.9"
+  },
+  "software": {
+    "minimumVersion": "1.0.0"
+  },
+  "os": [
+    {
+      "platform": "windows",
+      "minimumVersion": "10"
+    },
+    {
+      "platform": "mac",
+      "minimumVersion": "10.15"
+    },
+    {
+      "platform": "linux",
+      "minimumVersion": "1"
+    }
+  ],
+  "device": [
+    {
+      "name": "flexbar",
+      "version": "1.0.0"
+    }
+  ],
+  "configPage": "",
+  "keyLibrary": {
+    "title": "Consulo",
+    "style": {
+      "icon": "data:image/png;base64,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"
+    },
+    "children": [
+      {
+        "title": "Consulo Touch Bar",
+        "tip": "Opens a page that shows the actions of the focused Consulo IDE window",
+        "cid": "flexbar.consulo.page",
+        "config": {
+          "keyType": "directDraw",
+          "platform": [
+            "windows",
+            "mac",
+            "linux"
+          ]
+        },
+        "style": {
+          "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAABmJLR0QA/wD/AP+gvaeTAAAJ40lEQVR4nO2dz28kRxXHv++9qm73eIwjkxiJXxEkJGDBaS/8ONgoB5AQEnAI/wEXBAdOHEDGd05ICCSucEARN0v8CMheBIiLEQFlSYQCUkQg6816PZ4Z93RX1XscPOPshswQFu+0d7Y/l7HUnppX79NV1T9m+gEtLS0tLS0tLQ8idFEN7e3tPc7MnzKzTwD4IIBHAawA8Bf1GQ0RAJwAeBnACwB+k1L6+VNPPfXSRTT+fwnY29tzzPxFM/sygI9dRED3Eb8jou9ev379x08//XS620buWsDe3t6nieg7AD5wt20sCC8S0Vc3Nzd/cTdvnirAzOTatWvS6/WEmX2WZbmI5GVZro1Go28B+PzdRryIENFPvPc7y8vLt1JKVV3XlaqG1dXVtLGxkXZ2dmx7e9uIyO5437QGn3/++awsSyciWVVVuZkVzPyesix/AODJe96j+xAi+kue518ys38QUZnneZVSqouiiIeHh7q1tZXG/3cugac1Nkl+CGHJOddl5vePRqMfok3+VMzsQ1VV/YiI3uec64YQlkQkK8vSra+vM8b5NrPzHX+qAAC+qqqcmZeZeX00Gn3fzN57rztxv2Nm7x2NRt8D8LCIdEMISwB8r9eTg4MD3tnZuWPWmSqAmbOiKDqqutLv979pZg/6Yvu/8ORgMPiGqq4QUWe8I/t+vy+bm5u8s7NDk1EwdQ147rnn3l1V1WoI4dMhhG/PL/bFQUS+3ul0fkpEPVUdeu9L51zY2NhIAJSIzE17c1mWBTOvxhi/NseYF4qU0lcA/M7MQl3XUURir9fTg4MD293dNTObPgV574u6rj9rZu+cY8yLxrtGo9FnYozLWZYtnZ6eZmtra+7w8JC3t7cJAKaOADMrUkpfmF+si0lK6XNZlv3MzEbdbre6ceNGeOihh+L+/j5dvXqVpo6AEMLjZvbEPINdRFT1CVV9zMyKEEK+vLzsqqqS8WHp9ClIVT8+vzAXGooxfhRAJ8aYA/ArKysymYZmCfjI/GJcbGKMHwZQiEgOwNd1LXme0/7+Pk1dA1T1PfMLcbEhoneJSAEgNzO/tLQkIsJZlk0XYGYPzzHGhUZV11Q1N7NMRHyMUTqdDjvnpgsAsDS3CBefnIhyAJmZuRijDAYDPjw8nClg1ra3zNbW1kU00xj7+/sX0YwD4M3MmZk451hEqCiKmQJaLhYnIg6AEBGXZcl5nk8/Cmq5WIhIVJVTSiwi53lvR8CcMDMhIiYiruuaRIREpJ2C5ggREePsCjSJCAGzb8i0XCBERG/2dytgTqgqqSrFGN/aHbGW+dAKaJhLsQhf0MnOfUk7AhqmFdAwrYCGaQU0TCugYVoBDdMKaJhWQMO0AhqmFdAwrYCGaQU0TCugYVoBDdMKaJhWQMO0AhqmFdAwrYCGaQU0TCugYVoBDdMKaJhWQMO0AhqmFdAwrYCGaQU0TCugYS7Ft6Mv809Z7/U3t9sR0DCtgIZpBTRMK6BhWgEN0wpomFZAw7QCGmbWiVj8L9vfEg/yT1BvIzGzAbDx6zmzRkB1b2N6oKjN7Dzxt/89VQAR3brXUT0oiMgJzvKuNialZMBsAf+cW4SLz00iSmamqqpZlllKyeq6tqkCRORCqgS1ACLyspklZlYR0ZSSTrbNenj3n26bqlruEjOD9/6vAGJKKaaUUoxRi6LQqqpmjoBXReQfc4x1IRGRV4noEEAgosjMKcaoKSUry3K6AADROff7eQW6qHjv/0hElZlVZlYTUXTOpW63q48++uhMAbVz7g/MfDy3aBcMIuo55/6sqiUzVyJSAwjOuVRVlc4cAWZWM/Op935vjjEvFHme/5aZhwBOU0qlqlZEFEajURoOh9rv96cLUNUREZXe+xecc3+bY9wLgXPuJe/9i2bWH0soU0oVgJBlWaqqyra2tqYLIKIRgCGAfp7nV5m5N6/g73dE5DjP81+r6gkR9XGWx1PnXAUg9Pv9tL6+rjs7OzMFlGY2JKITAK8VRfHs2GTLDJh5uLS09CyA18br54mqDsazSTUcDmOe5+nw8FCBGRfbiKhMKfWJ6GR8WWKpKIpflmX5SVV925z6c1/hnDvJ83xPRP6lqrcAHKvqiaoORKQcDAb1I488ElNKaWNjY/YUFEIomXnAzMdEdBPAa0T0SqfT+ZVz7pX5dev+wDn3ytLS0q+I6BVVvUlEN5n5FoAT59ywrutRp9Opj46O4uHhoe7s7BjwFgq5AXi7c25dVdfNbJ2IHgHwcAjhsRDChqoWc+rjpYSZyyzLrjnnXgLwmpndIKLrzHwjxnhDRG7dVSG3EMIoz3NfVZU3M4fXn7irzBy998E592qM8bGU0rtjjN059flSwMwD7/3L3vu/Azhm5pvjPf8GzkQcEdGJqg7qui5FpO73+wmAPvPMM7a9vQ1gxhoQY6xjjKfOOVZVYmYQkaWUkqoGM6uI6NR7P/Te/01V11JK70gprapqYWaZmU0eVn0/YwBURGoiKkWkJyLXmfkIwABAz8yOVfUWEd0koiMzO1LVW8zcTymd5nle1XUdVlZW0u7urt5eV3hWEZ9QFAWnlJiIoKoYX9GLRFQRUamqp8w8MLOuc+6Ymf/lvc+JKBuPGsGdTw1/vVe3lXS9DLyx0DLG1+9xJiARUTSzGkDFzKWqDolooKon46OdY2a+FUI4BtBj5r6ZnXrvRymlSWFnvXLlyh2fM1XA6upqKsuyFhGEEIyITESSqkYzq5i5ZOahmZ0A6JrZMoDCzHIAGQBPRGJmTESkqvSGJ4hfTObuAWZmzGxmZkSkZpbMLIyv5VRmVgIYmtmAmfs4O9Q8SSlNEj9U1Uny66Io4mTeB+6U/V9Lmpdl6TCuLVwURWFmnRjjMjN3mbkLYFlVlwF0mLkws5yZM1V1EwEA+HwBUb28mQcwuWc7vm2oEwHMHFW1JqJKVUsAp+PzoqGqDsaHmgNmLsuyLPM8rwCESTXtq1ev6puVNJ86AsY10NO1a9fQ6/VMRCyEkFJKMcuy2sxGKaUhgA7OipQVqpoTUa6qfty24OyeA41fwXx25HvZRLzxZjnO9lYbvyZVjQCCqlbMXKWUypRSCeB0vDaUzFyGECoRCXVdn9eTHy+6/5F8YPYImGzjg4MD7vf7sra2JqrqT09Ps263m4UQ8hhjLiI5M+cppWwy/4uIU1Uel+0gAHTZkj6NyTcYxigza0opTtYBEalVtUopVc65yntfDQaDutPp1Mwcjo6O0srKSrpy5YriTaad25l1JmxjCbq7u2ubm5vmnNNer6d1XUdVrZm5yrLM46xEkxeR81JNACbTD501R8TMeGMBg8uGc+58CpqA8SggosTMEUAQkSAiAWejItR1HYkora6uJpzl7HzBnZZ8APg3WkWV5M12m1EAAAAASUVORK5CYII=",
+          "width": 160
+        },
+        "data": {}
+      },
+      {
+        "title": "Consulo Slot",
+        "tip": "One button of the focused Consulo IDE window. Place several slots in a row.",
+        "cid": "flexbar.consulo.slot",
+        "config": {
+          "keyType": "default",
+          "clickable": true,
+          "platform": [
+            "windows",
+            "mac",
+            "linux"
+          ]
+        },
+        "style": {
+          "icon": "data:image/png;base64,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",
+          "width": 160
+        },
+        "data": {}
+      }
+    ]
+  },
+  "local": {
+    "en": {}
+  }
+}

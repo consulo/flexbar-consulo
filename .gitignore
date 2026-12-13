@@ -1,0 +1,5 @@
+/.consulo/
+node_modules/
+flexbar.consulo.plugin/backend/
+*.flexplugin
+flexbar.consulo.plugin/logs/

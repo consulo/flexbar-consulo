@@ -1,0 +1,27 @@
+{
+  "name": "flexbar-consulo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FlexDesigner plugin that shows Consulo IDE actions on the Flexbar",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "rollup -c",
+    "icon": "node scripts/embed-icon.mjs",
+    "watch": "rollup -c -w",
+    "plugin:link": "node tools/flexdesigner-plugin.mjs link flexbar.consulo.plugin flexbar.consulo",
+    "plugin:unlink": "node tools/flexdesigner-plugin.mjs unlink flexbar.consulo",
+    "plugin:restart": "node tools/flexdesigner-plugin.mjs restart flexbar.consulo",
+    "plugin:pack": "flexcli plugin pack --path flexbar.consulo.plugin"
+  },
+  "dependencies": {
+    "@eniac/flexdesigner": "^1.0.9",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@eniac/flexcli": "^1.0.7",
+    "@rollup/plugin-commonjs": "^28.0.0",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.0.0",
+    "rollup": "^4.24.0"
+  }
+}
