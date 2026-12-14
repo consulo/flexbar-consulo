@@ -1,7 +1,7 @@
 {
   "name": "Consulo",
   "uuid": "flexbar.consulo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "consulo.io",
   "entry": "backend/plugin.cjs",
   "description": "Shows the actions of the focused Consulo IDE window, like a Mac Touch Bar",

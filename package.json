@@ -1,6 +1,6 @@
 {
   "name": "flexbar-consulo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "FlexDesigner plugin that shows Consulo IDE actions on the Flexbar",
   "license": "Apache-2.0",
