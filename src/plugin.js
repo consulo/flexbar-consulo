@@ -51,6 +51,37 @@ let strip = null
 /** region under the finger: serialNumber -> region id */
 const touchDown = new Map()
 
+// FlexDesigner sends plugin.alive only when keys appear on the bar, so a restarted plugin (an update) would not know
+// the keys that are already shown and the bar would stay frozen. Remember them; a key that is gone fails with
+// "Plugin key is not alive" and is dropped then.
+const KEYS_FILE = path.join(os.tmpdir(), 'flexbar-consulo-keys.json')
+
+function saveKeys() {
+  const state = {
+    slots: [...slots.values()].map((slot) => ({ serialNumber: slot.serialNumber, key: slot.key })),
+    pages: [...pages].map(([serialNumber, page]) => ({ serialNumber, key: page.key }))
+  }
+  fs.writeFile(KEYS_FILE, JSON.stringify(state), () => {})
+}
+
+function loadKeys() {
+  try {
+    const state = JSON.parse(fs.readFileSync(KEYS_FILE, 'utf8'))
+    for (const { serialNumber, key } of state.slots ?? []) {
+      slots.set(key.uid, { serialNumber, key, shownImage: null })
+    }
+    for (const { serialNumber, key } of state.pages ?? []) {
+      pages.set(serialNumber, { key, shownImage: null, openedAt: 0 })
+    }
+    logger.info(`resumed ${slots.size} slots, ${pages.size} pages`)
+  }
+  catch (e) {
+    // no keys from an earlier run
+  }
+}
+
+loadKeys()
+
 const server = new WebSocketServer({ host: '127.0.0.1', port: PORT })
 server.on('listening', () => logger.info(`Consulo bridge listening on ${PORT}`))
 server.on('error', (e) => logger.error(`Consulo bridge failed: ${e.message}`))
@@ -66,6 +97,7 @@ server.on('connection', (socket) => {
       return
     }
 
+    logger.debug(`received ${message.type} (${raw.length} bytes)`)
     if (message.type === 'layout' && Array.isArray(message.items)) {
       activeClient = socket
       layoutItems = message.items
@@ -100,6 +132,7 @@ function saveStrip(dataUrl) {
 
 function send(socket, message) {
   if (socket && socket.readyState === socket.OPEN) {
+    logger.debug(`sent ${JSON.stringify(message)}`)
     socket.send(JSON.stringify(message))
   }
 }
@@ -142,6 +175,7 @@ plugin.on('plugin.alive', (payload) => {
     }
   }
   logger.info(`alive ${payload.serialNumber}: ${slots.size} slots, ${pages.size} pages`)
+  saveKeys()
   broadcastHello()
   scheduleRender()
 })
@@ -153,6 +187,7 @@ plugin.on('plugin.dead', (payload) => {
       pages.delete(payload.serialNumber)
     }
   }
+  saveKeys()
   broadcastHello()
 })
 
@@ -257,6 +292,7 @@ async function renderSlot(slot, item) {
     if (isNotAlive(e)) {
       // the key left the bar (an uploaded profile without it) and no plugin.dead came
       slots.delete(slot.key.uid)
+      saveKeys()
       broadcastHello()
     }
   }
@@ -288,6 +324,7 @@ async function renderPage(serialNumber, page, image) {
     logger.error(`directDraw failed: ${e.message ?? e}`)
     if (isNotAlive(e) && pages.get(serialNumber) === page) {
       pages.delete(serialNumber)
+      saveKeys()
       broadcastHello()
     }
   }
