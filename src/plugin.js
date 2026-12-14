@@ -254,6 +254,11 @@ async function renderSlot(slot, item) {
   }
   catch (e) {
     logger.error(`draw slot ${slot.key.uid} failed: ${e.message ?? e}`)
+    if (isNotAlive(e)) {
+      // the key left the bar (an uploaded profile without it) and no plugin.dead came
+      slots.delete(slot.key.uid)
+      broadcastHello()
+    }
   }
 }
 
@@ -281,7 +286,15 @@ async function renderPage(serialNumber, page, image) {
   }
   catch (e) {
     logger.error(`directDraw failed: ${e.message ?? e}`)
+    if (isNotAlive(e) && pages.get(serialNumber) === page) {
+      pages.delete(serialNumber)
+      broadcastHello()
+    }
   }
+}
+
+function isNotAlive(e) {
+  return String(e?.message ?? e).includes('Plugin key is not alive')
 }
 
 plugin.start()
